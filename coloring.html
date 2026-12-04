@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRISM Coloring Books — Welcome</title>
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="You colored the PRISM way. Now take the practice off the page — a 5-day journey of meditation in motion.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cormorant:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: #0f0f1a;
+      --border: #1a1a2e;
+      --text: #ffffff;
+      --subtext: #9a9ab8;
+      --p: #9333ea;
+      --r: #3b82f6;
+      --i: #22c55e;
+      --s: #eab308;
+      --m: #f97316;
+      --accent: #ff5a3c; /* set per-book by JS */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* soft accent aura behind the hero */
+    .aura {
+      position: fixed;
+      top: -20%; left: 50%;
+      width: 120vw; max-width: 1000px; height: 70vh;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%);
+      pointer-events: none; z-index: 0;
+      transition: background 0.4s ease;
+    }
+
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 22px 72px;
+    }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      text-decoration: none; margin-bottom: 42px;
+    }
+    .brand .mark {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 700; font-size: 26px; letter-spacing: 3px;
+    }
+    .brand .tag {
+      font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--subtext); font-weight: 600;
+    }
+
+    .rainbow-text {
+      background: linear-gradient(90deg, var(--p), var(--r), var(--i), var(--s), var(--m));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .eyebrow {
+      font-size: 15px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    /* ── Hero art ── */
+    .hero { margin-bottom: 34px; }
+
+    /* full book cover (preferred) */
+    .cover {
+      display: none;
+      width: 74%; max-width: 360px; height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow:
+        0 2px 10px rgba(0,0,0,0.6),
+        0 24px 60px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    /* logo on a bright plate (fallback when no cover yet) */
+    .plate {
+      display: none;
+      width: 86%; max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 26px;
+      box-shadow:
+        0 2px 10px rgba(0,0,0,0.5),
+        0 26px 60px -22px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .plate img { width: 100%; height: auto; display: block; }
+
+    /* all-books gallery (shown when no ?book) */
+    .gallery {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) { .gallery { grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 700px; } }
+    .gallery a { display: block; transition: transform 0.15s; }
+    .gallery a:hover { transform: translateY(-4px); }
+    .gallery img {
+      width: 100%; display: block;
+      aspect-ratio: 638 / 825;     /* uniform thumbnail box across all four */
+      object-fit: contain;          /* whole cover shown, centered (no cropping) */
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 16px 38px -20px rgba(0,0,0,0.85);
+    }
+
+    h1 {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(34px, 8vw, 52px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .sub {
+      font-size: clamp(18px, 4.6vw, 22px);
+      line-height: 1.62;
+      color: #d6d6e6;
+      max-width: 540px;
+      margin: 0 auto 38px;
+    }
+    .sub .lede { font-style: italic; }
+
+    /* ── CTAs ── */
+    .cta-row {
+      display: flex; flex-direction: column; gap: 14px;
+      max-width: 430px; margin: 0 auto;
+    }
+    .btn {
+      display: block; width: 100%;
+      padding: 17px 20px;
+      border-radius: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px; font-weight: 600; letter-spacing: 0.5px;
+      text-decoration: none; cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s, border-color 0.2s;
+    }
+    .btn.primary {
+      border: none; color: #fff;
+      background: linear-gradient(90deg, var(--p), var(--r), var(--i), var(--s), var(--m));
+    }
+    .btn.secondary {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.32);
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn.secondary:hover { border-color: var(--accent); opacity: 1; }
+    .btn:active { transform: translateY(0); }
+    .btn .small { display:block; font-size: 15px; letter-spacing: 1px; color: rgba(255,255,255,0.72); text-transform: uppercase; margin-top: 2px; }
+
+    /* ── Waitlist ── */
+    .waitlist {
+      margin-top: 72px;
+      padding-top: 46px;
+      border-top: 1px solid var(--border);
+    }
+    .waitlist h2 {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 700; font-size: clamp(26px, 6vw, 36px);
+      margin-bottom: 12px;
+    }
+    .waitlist p { color: var(--subtext); font-size: 19px; margin-bottom: 26px; }
+    .kit-wrap { max-width: 440px; margin: 0 auto; }
+
+    footer {
+      margin-top: 64px; font-size: 15px; color: var(--subtext);
+    }
+    footer a { color: var(--subtext); text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: #fff; }
+    .closing { margin-top: 20px; font-style: italic; color: #777799; }
+  </style>
+</head>
+<body>
+  <div class="aura"></div>
+
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="mark rainbow-text">PRISM</span>
+      <span class="tag">A Technology of Transformation</span>
+    </a>
+
+    <div class="eyebrow rainbow-text" id="eyebrow">Your PRISM Coloring Book</div>
+
+    <div class="hero">
+      <img class="cover" id="cover" alt="" />
+      <div class="plate" id="plate"><img id="plateImg" alt="" /></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+
+    <h1 id="headline">The coloring is where it begins.</h1>
+
+    <p class="sub">
+      <span class="lede" id="lede">Every page you color is a small act of presence — attention, color, breath.</span>
+      PRISM takes that same practice off the page and into your life: a 5-day journey of
+      <span class="rainbow-text">meditation in motion</span>. Five days. Five questions. Five actions.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn primary" id="appBtn" href="#waitlist">
+        Get the PRISM app
+        <span class="small">Coming soon to iPhone</span>
+      </a>
+      <a class="btn secondary" id="amazonBtn" href="#" target="_blank" rel="noopener">
+        See all PRISM coloring books
+      </a>
+    </div>
+
+    <section class="waitlist" id="waitlist">
+      <h2 class="rainbow-text">PRISM is coming to iPhone</h2>
+      <p>Join the list — we'll tell you the moment it's ready.</p>
+      <div class="kit-wrap">
+        <script async data-uid="ebdd373b7c" src="https://yourprism.kit.com/ebdd373b7c/index.js"></script>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="/privacy">Privacy</a> ·
+        <a href="/terms">Terms</a> ·
+        <a href="/">yourprism.app</a>
+      </div>
+      <div class="closing">Every step is both the practice and the progress.</div>
+    </footer>
+  </div>
+
+  <script>
+    // ── Per-book content. `cover` is preferred; `logo` is the fallback plate. ──
+    var BOOKS = {
+      wildstyle:   { name: 'Wild Style',  accent: '#ff5a3c', cover: 'coloring-assets/wildstyle-cover.jpg', logo: 'coloring-assets/wildstyle.jpg',
+                     lede: 'Every page you color is a burst of motion — line, color, breath.' },
+      cyberpunk:   { name: 'Cyberpunk',   accent: '#ff2db7', cover: 'coloring-assets/cyberpunk-cover.jpg', logo: 'coloring-assets/cyberpunk.jpg',
+                     lede: 'Every page you color is a small act of presence — attention, color, breath.' },
+      superheroes: { name: 'Superheroes', accent: '#f5a623', cover: 'coloring-assets/superheroes-cover.jpg', logo: 'coloring-assets/superheroes.jpg',
+                     lede: 'Every page you color is a small act of presence — attention, color, breath.' },
+      visionary:   { name: 'Visionary',   accent: '#f59e0b', cover: 'coloring-assets/visionary-cover.jpg', logo: 'coloring-assets/visionary.jpg',
+                     lede: 'Every page you color is a small act of devotion — attention, color, breath.' }
+    };
+    // TODO: replace with the real Amazon storefront / author page.
+    var AMAZON_URL = 'https://www.amazon.com/';
+
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var key = (params.get('book') || '').toLowerCase();
+      var b = BOOKS[key];
+
+      var eyebrow = document.getElementById('eyebrow');
+      var cover = document.getElementById('cover');
+      var plate = document.getElementById('plate');
+      var plateImg = document.getElementById('plateImg');
+      var lede = document.getElementById('lede');
+
+      if (b) {
+        document.documentElement.style.setProperty('--accent', b.accent);
+        eyebrow.textContent = 'Your PRISM ' + b.name + ' Book';
+        if (b.lede) lede.textContent = b.lede;
+        if (b.cover) {
+          cover.src = b.cover;
+          cover.alt = 'PRISM ' + b.name + ' coloring book cover';
+          cover.style.display = 'inline-block';
+        } else {
+          plateImg.src = b.logo;
+          plateImg.alt = 'PRISM ' + b.name;
+          plate.style.display = 'block';
+        }
+      } else {
+        // No / unknown book → show all four covers as a gallery.
+        document.documentElement.style.setProperty('--accent', '#9d5cff');
+        eyebrow.textContent = 'The PRISM Coloring Books';
+        document.getElementById('headline').textContent = 'Four worlds. One practice.';
+        var gal = document.getElementById('gallery');
+        Object.keys(BOOKS).forEach(function (k) {
+          var bk = BOOKS[k];
+          var a = document.createElement('a');
+          a.href = '?book=' + k;
+          var im = document.createElement('img');
+          im.src = bk.cover || bk.logo;
+          im.alt = 'PRISM ' + bk.name + ' coloring book';
+          im.loading = 'lazy';
+          a.appendChild(im);
+          gal.appendChild(a);
+        });
+        gal.style.display = 'grid';
+      }
+
+      document.getElementById('amazonBtn').href = AMAZON_URL;
+    })();
+  </script>
+</body>
+</html>
