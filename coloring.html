@@ -62,10 +62,10 @@
     }
     .brand .mark {
       font-family: 'Cormorant', Georgia, serif;
-      font-weight: 700; font-size: 26px; letter-spacing: 3px;
+      font-weight: 700; font-size: 30px; letter-spacing: 3px;
     }
     .brand .tag {
-      font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      font-size: 17px; letter-spacing: 2px; text-transform: uppercase;
       color: var(--subtext); font-weight: 600;
     }
 
@@ -76,7 +76,7 @@
     }
 
     .eyebrow {
-      font-size: 15px; font-weight: 600;
+      font-size: 19px; font-weight: 600;
       letter-spacing: 4px; text-transform: uppercase;
       margin-bottom: 26px;
     }
@@ -157,7 +157,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 24px; font-weight: 600; letter-spacing: 0.5px;
       text-decoration: none; cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s, border-color 0.2s;
+      transition: opacity 0.2s, transform 0.1s, border-color 0.2s, background 0.2s;
     }
     .btn.primary {
       border: none; color: #fff;
@@ -170,7 +170,115 @@
     .btn:hover { opacity: 0.93; transform: translateY(-1px); }
     .btn.secondary:hover { border-color: var(--accent); opacity: 1; }
     .btn:active { transform: translateY(0); }
+
+    /* Hovering the hardcover button moves the rainbow highlight to it;
+       the paperback button drops back to the outlined look.
+       (Desktop pointer nicety — touch devices have no hover.) */
+    #buyRow:has(.btn.secondary:hover) .btn.primary {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.32);
+    }
+    #buyRow .btn.secondary:hover {
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--p), var(--r), var(--i), var(--s), var(--m));
+    }
     .btn .small { display:block; font-size: 15px; letter-spacing: 1px; color: rgba(255,255,255,0.72); text-transform: uppercase; margin-top: 2px; }
+
+    /* coming-soon / disabled buy button */
+    .btn.disabled {
+      background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.42);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      cursor: default; pointer-events: none;
+    }
+    .buy-note {
+      margin-top: 2px;
+      font-size: 15px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    /* Amazon Associates disclosure */
+    .disclosure {
+      display: none;
+      max-width: 430px; margin: 14px auto 0;
+      font-size: 13px; line-height: 1.55; color: var(--subtext);
+    }
+
+    .app-cta { margin-top: 40px; }
+
+    /* ── More from the collection ── */
+    .collection {
+      display: none;
+      max-width: 470px; margin: 48px auto 0;
+    }
+    .collection h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600; font-size: 17px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--subtext);
+      margin-bottom: 18px;
+    }
+    .collection .row { display: flex; gap: 14px; justify-content: center; }
+    .collection a {
+      flex: 1 1 0; max-width: 128px;
+      text-decoration: none; transition: transform 0.15s;
+    }
+    .collection a:hover { transform: translateY(-3px); }
+    .collection img {
+      width: 100%; display: block;
+      aspect-ratio: 638 / 825; object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 12px 28px -16px rgba(0,0,0,0.85);
+    }
+    .collection .cap {
+      display: block; margin-top: 7px;
+      font-size: 14px; color: #c7c7dd;
+    }
+
+    /* ── What I color with (supplies) ── */
+    .supplies {
+      display: none;
+      max-width: 540px; margin: 50px auto 0;
+      padding-top: 46px;
+      border-top: 1px solid var(--border);
+    }
+    .supplies h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600; font-size: 17px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--subtext);
+      margin-bottom: 22px;
+    }
+    .supply + .supply {
+      margin-top: 36px; padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .supply h4 {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 700; font-size: 23px; line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .supply-blurb {
+      font-size: 18px; line-height: 1.6; color: #d6d6e6;
+      max-width: 490px; margin: 0 auto 20px;
+    }
+    .supply-links {
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 430px; margin: 0 auto;
+    }
+    /* Hover/focus the "Browse all" button → rainbow highlight moves to it. */
+    .supply-links:has(.btn.secondary:hover) .btn.primary,
+    .supply-links:has(.btn.secondary:focus-visible) .btn.primary {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.32);
+    }
+    .supply-links .btn.secondary:hover,
+    .supply-links .btn.secondary:focus-visible {
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--p), var(--r), var(--i), var(--s), var(--m));
+    }
+    .supply-tip {
+      font-size: 14px; line-height: 1.55; color: var(--subtext);
+      max-width: 470px; margin: 18px auto 0;
+    }
 
     /* ── Waitlist ── */
     .waitlist {
@@ -219,13 +327,23 @@
       <span class="rainbow-text">meditation in motion</span>. Five days. Five questions. Five actions.
     </p>
 
-    <div class="cta-row">
-      <a class="btn primary" id="appBtn" href="#waitlist">
+    <div class="cta-row" id="buyRow"></div>
+    <p class="disclosure" id="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+
+    <section class="collection" id="collection">
+      <h3>More from the collection</h3>
+      <div class="row" id="collectionRow"></div>
+    </section>
+
+    <section class="supplies" id="supplies">
+      <h3>What I color with</h3>
+      <div id="suppliesList"></div>
+    </section>
+
+    <div class="cta-row app-cta">
+      <a class="btn secondary" href="#waitlist">
         Get the PRISM app
         <span class="small">Coming soon to iPhone</span>
-      </a>
-      <a class="btn secondary" id="amazonBtn" href="#" target="_blank" rel="noopener">
-        See all PRISM coloring books
       </a>
     </div>
 
@@ -248,19 +366,105 @@
   </div>
 
   <script>
+    // ─────────────────────────────────────────────────────────────
+    //  STORE LINKS — the one place to edit.
+    //  • Fill a book's `store` with its paperback/hardcover Amazon links.
+    //  • `store: null`  →  the page shows disabled "Coming to Amazon soon" buttons.
+    //  • SERIES = the all-books storefront links used by the gallery view.
+    //  All Amazon links open in a new tab with rel="sponsored noopener noreferrer".
+    // ─────────────────────────────────────────────────────────────
+    var PRICES = { paperback: '$9.99', hardcover: '$23.99' };
+
+    var SERIES = {
+      paperback: 'https://link.amazon/B01nvrrVK',
+      hardcover: 'https://link.amazon/B06bdZMEA'
+    };
+
     // ── Per-book content. `cover` is preferred; `logo` is the fallback plate. ──
     var BOOKS = {
       wildstyle:   { name: 'Wild Style',  accent: '#ff5a3c', cover: 'coloring-assets/wildstyle-cover.jpg', logo: 'coloring-assets/wildstyle.jpg',
-                     lede: 'Every page you color is a burst of motion — line, color, breath.' },
-      cyberpunk:   { name: 'Cyberpunk',   accent: '#ff2db7', cover: 'coloring-assets/cyberpunk-cover.jpg', logo: 'coloring-assets/cyberpunk.jpg',
-                     lede: 'Every page you color is a small act of presence — attention, color, breath.' },
-      superheroes: { name: 'Superheroes', accent: '#f5a623', cover: 'coloring-assets/superheroes-cover.jpg', logo: 'coloring-assets/superheroes.jpg',
-                     lede: 'Every page you color is a small act of presence — attention, color, breath.' },
+                     lede: 'Every page you color is a burst of motion — line, color, breath.',
+                     store: { paperback: 'https://link.amazon/B014u6VcW', hardcover: 'https://link.amazon/B05rxkVf4' } },
       visionary:   { name: 'Visionary',   accent: '#f59e0b', cover: 'coloring-assets/visionary-cover.jpg', logo: 'coloring-assets/visionary.jpg',
-                     lede: 'Every page you color is a small act of devotion — attention, color, breath.' }
+                     lede: 'Every page you color is a small act of devotion — attention, color, breath.',
+                     store: { paperback: 'https://link.amazon/B0bd4uHQp', hardcover: 'https://link.amazon/B0cda3JcJ' } },
+      superheroes: { name: 'Superheroes', accent: '#f5a623', cover: 'coloring-assets/superheroes-cover.jpg', logo: 'coloring-assets/superheroes.jpg',
+                     lede: 'Every page you color is a small act of presence — attention, color, breath.',
+                     store: null },
+      cyberpunk:   { name: 'Cyberpunk',   accent: '#ff2db7', cover: 'coloring-assets/cyberpunk-cover.jpg', logo: 'coloring-assets/cyberpunk.jpg',
+                     lede: 'Every page you color is a small act of presence — attention, color, breath.',
+                     store: null }
     };
-    // TODO: replace with the real Amazon storefront / author page.
-    var AMAZON_URL = 'https://www.amazon.com/';
+
+    // ── Supplies I recommend. Add more items (pencils, gel pens, …) to this list. ──
+    //  Each item: { name, blurb, links: [{ label, href }], tip? }
+    //  All links are Amazon affiliate links (open in a new tab, rel sponsored).
+    var SUPPLIES = [
+      {
+        name: 'Ohuhu Honolulu Alcohol Markers, 120 colors (brush & fine tips)',
+        blurb: "These are my favorite markers. The brush tip lays down smooth, even color on big shapes, and the fine tip handles the small details. 120 colors means you can blend and shade like a pro, and they're refillable, so they last.",
+        links: [
+          { label: 'See the 120-color set on Amazon', href: 'https://link.amazon/B0eVJXptp' },
+          { label: 'Browse all Ohuhu markers',        href: 'https://link.amazon/B0cjW6ypX' }
+        ],
+        tip: 'Tip: alcohol markers bleed through paper. Every PRISM page is printed one per sheet for exactly this reason, but slip a spare sheet behind your page to protect the one underneath.'
+      }
+    ];
+
+    // ── Button builders ──
+    function amazonBtn(href, cls, label, sub) {
+      var a = document.createElement('a');
+      a.className = 'btn ' + cls;
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'sponsored noopener noreferrer';
+      a.innerHTML = label + (sub ? '<span class="small">' + sub + '</span>' : '');
+      return a;
+    }
+    function disabledBtn(label, sub) {
+      var d = document.createElement('div');
+      d.className = 'btn disabled';
+      d.setAttribute('aria-disabled', 'true');
+      d.innerHTML = label + (sub ? '<span class="small">' + sub + '</span>' : '');
+      return d;
+    }
+
+    // ── "What I color with" — renders on every view (gallery + each book). ──
+    function buildSupplies() {
+      if (!SUPPLIES.length) return;
+      var list = document.getElementById('suppliesList');
+      SUPPLIES.forEach(function (item) {
+        var card = document.createElement('div');
+        card.className = 'supply';
+
+        var h = document.createElement('h4');
+        h.textContent = item.name;
+        card.appendChild(h);
+
+        var p = document.createElement('p');
+        p.className = 'supply-blurb';
+        p.textContent = item.blurb;
+        card.appendChild(p);
+
+        var row = document.createElement('div');
+        row.className = 'supply-links';
+        (item.links || []).forEach(function (lk, i) {
+          row.appendChild(amazonBtn(lk.href, i === 0 ? 'primary' : 'secondary', lk.label, ''));
+        });
+        card.appendChild(row);
+
+        if (item.tip) {
+          var t = document.createElement('p');
+          t.className = 'supply-tip';
+          t.textContent = item.tip;
+          card.appendChild(t);
+        }
+        list.appendChild(card);
+      });
+      document.getElementById('supplies').style.display = 'block';
+      // Supplies carry live Amazon links on every page → disclosure must show.
+      document.getElementById('disclosure').style.display = 'block';
+    }
 
     (function () {
       var params = new URLSearchParams(location.search);
@@ -272,8 +476,13 @@
       var plate = document.getElementById('plate');
       var plateImg = document.getElementById('plateImg');
       var lede = document.getElementById('lede');
+      var buyRow = document.getElementById('buyRow');
+      var disclosure = document.getElementById('disclosure');
+      var collection = document.getElementById('collection');
+      var collectionRow = document.getElementById('collectionRow');
 
       if (b) {
+        // ── Single-book view ──
         document.documentElement.style.setProperty('--accent', b.accent);
         eyebrow.textContent = 'Your PRISM ' + b.name + ' Book';
         if (b.lede) lede.textContent = b.lede;
@@ -286,16 +495,49 @@
           plateImg.alt = 'PRISM ' + b.name;
           plate.style.display = 'block';
         }
+
+        // Buy buttons (or coming-soon)
+        if (b.store) {
+          buyRow.appendChild(amazonBtn(b.store.paperback, 'primary', 'Paperback · ' + PRICES.paperback, 'Buy on Amazon'));
+          buyRow.appendChild(amazonBtn(b.store.hardcover, 'secondary', 'Hardcover · ' + PRICES.hardcover, 'Buy on Amazon'));
+          disclosure.style.display = 'block';
+        } else {
+          buyRow.appendChild(disabledBtn('Paperback · ' + PRICES.paperback));
+          buyRow.appendChild(disabledBtn('Hardcover · ' + PRICES.hardcover));
+          var note = document.createElement('p');
+          note.className = 'buy-note';
+          note.textContent = 'Coming to Amazon soon';
+          buyRow.appendChild(note);
+        }
+
+        // More from the collection — the other books, each → its own book page.
+        Object.keys(BOOKS).forEach(function (k) {
+          if (k === key) return;
+          var bk = BOOKS[k];
+          var a = document.createElement('a');
+          a.href = '?book=' + k;
+          var im = document.createElement('img');
+          im.src = bk.cover || bk.logo;
+          im.alt = 'PRISM ' + bk.name + ' coloring book';
+          im.loading = 'lazy';
+          var cap = document.createElement('span');
+          cap.className = 'cap';
+          cap.textContent = bk.name;
+          a.appendChild(im);
+          a.appendChild(cap);
+          collectionRow.appendChild(a);
+        });
+        collection.style.display = 'block';
       } else {
-        // No / unknown book → show all four covers as a gallery.
+        // ── Gallery view (no / unknown book) → all four covers. ──
         document.documentElement.style.setProperty('--accent', '#9d5cff');
-        eyebrow.textContent = 'The PRISM Coloring Books';
+        eyebrow.textContent = 'The PRISM Coloring Book Series';
         document.getElementById('headline').textContent = 'Four worlds. One practice.';
         var gal = document.getElementById('gallery');
         Object.keys(BOOKS).forEach(function (k) {
           var bk = BOOKS[k];
           var a = document.createElement('a');
-          a.href = '?book=' + k;
+          a.href = '?book=' + k;           // → book page on our site, not Amazon
           var im = document.createElement('img');
           im.src = bk.cover || bk.logo;
           im.alt = 'PRISM ' + bk.name + ' coloring book';
@@ -304,9 +546,13 @@
           gal.appendChild(a);
         });
         gal.style.display = 'grid';
+
+        // One storefront button → the paperback series page on Amazon.
+        buyRow.appendChild(amazonBtn(SERIES.paperback, 'primary', 'See the full collection on Amazon', 'Paperback editions'));
+        disclosure.style.display = 'block';
       }
 
-      document.getElementById('amazonBtn').href = AMAZON_URL;
+      buildSupplies();
     })();
   </script>
 </body>
