@@ -377,7 +377,7 @@
 
     var SERIES = {
       paperback: 'https://link.amazon/B01nvrrVK',
-      hardcover: 'https://link.amazon/B06bdZMEA'
+      hardcover: 'https://link.amazon/B0iHvVHZV'
     };
 
     // ── Per-book content. `cover` is preferred; `logo` is the fallback plate. ──
@@ -390,7 +390,7 @@
                      store: { paperback: 'https://link.amazon/B0bd4uHQp', hardcover: 'https://link.amazon/B0cda3JcJ' } },
       superheroes: { name: 'Superheroes', accent: '#f5a623', cover: 'coloring-assets/superheroes-cover.jpg', logo: 'coloring-assets/superheroes.jpg',
                      lede: 'Every page you color is a small act of presence — attention, color, breath.',
-                     store: null },
+                     store: { paperback: 'https://link.amazon/B05ScfDG6', hardcover: 'https://link.amazon/B0eOSXeSg' } },
       cyberpunk:   { name: 'Cyberpunk',   accent: '#ff2db7', cover: 'coloring-assets/cyberpunk-cover.jpg', logo: 'coloring-assets/cyberpunk.jpg',
                      lede: 'Every page you color is a small act of presence — attention, color, breath.',
                      store: null }
@@ -401,6 +401,7 @@
     //  All links are Amazon affiliate links (open in a new tab, rel sponsored).
     var SUPPLIES = [
       {
+        id: 'ohuhu',
         name: 'Ohuhu Honolulu Alcohol Markers, 120 colors (brush & fine tips)',
         blurb: "These are my favorite markers. The brush tip lays down smooth, even color on big shapes, and the fine tip handles the small details. 120 colors means you can blend and shade like a pro, and they're refillable, so they last.",
         links: [
@@ -410,6 +411,51 @@
         tip: 'Tip: alcohol markers bleed through paper. Every PRISM page is printed one per sheet for exactly this reason, but slip a spare sheet behind your page to protect the one underneath.'
       }
     ];
+
+    // ── Campaign sources (?src=…) ─────────────────────────────────
+    //  A URL like /coloring?src=aikido makes every Amazon button use THAT
+    //  source's tagged links (so Amazon reports can attribute the sales), and
+    //  carries the tag through the on-site links (gallery covers, collection).
+    //  Fill a source's links once below. Any link left '' falls back to the
+    //  default link, so a half-filled source never breaks a button.
+    //  To add a future campaign, copy the `aikido` block under a new key.
+    var SOURCES = {
+      aikido: {
+        series: { paperback: 'https://link.amazon/B00HhDT4f', hardcover: 'https://link.amazon/B0cwGd8x1' },  // gallery "full collection" button
+        books: {
+          wildstyle:   { paperback: 'https://link.amazon/B00lNNrZG', hardcover: 'https://link.amazon/B01zzBF9j' },
+          visionary:   { paperback: 'https://link.amazon/B0agleXJX', hardcover: 'https://link.amazon/B047v4Ybz' },
+          superheroes: { paperback: 'https://link.amazon/B07w67Tbo', hardcover: 'https://link.amazon/B0cPI7eD1' }
+        },
+        // hrefs in the SAME order as each SUPPLIES item's links, keyed by its id
+        supplies: { ohuhu: ['https://link.amazon/B07xzhq4v', 'https://link.amazon/B0iyGHTob'] }
+      }
+    };
+
+    var SRC = (function () {
+      var raw = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+      return /^[a-z0-9_-]{1,32}$/.test(raw) ? raw : '';
+    })();
+    var OVERRIDES = (SRC && SOURCES[SRC]) || null;
+
+    // carry ?src= through an on-site link
+    function withSrc(href) {
+      if (!SRC) return href;
+      return href + (href.indexOf('?') >= 0 ? '&' : '?') + 'src=' + encodeURIComponent(SRC);
+    }
+    // resolve a store link to the source-tagged version when one exists
+    function bookLink(k, fmt, fallback) {
+      var o = OVERRIDES && OVERRIDES.books && OVERRIDES.books[k];
+      return (o && o[fmt]) ? o[fmt] : fallback;
+    }
+    function seriesLink(fmt, fallback) {
+      var o = OVERRIDES && OVERRIDES.series;
+      return (o && o[fmt]) ? o[fmt] : fallback;
+    }
+    function supplyLink(id, i, fallback) {
+      var o = OVERRIDES && OVERRIDES.supplies && id && OVERRIDES.supplies[id];
+      return (o && o[i]) ? o[i] : fallback;
+    }
 
     // ── Button builders ──
     function amazonBtn(href, cls, label, sub) {
@@ -449,7 +495,7 @@
         var row = document.createElement('div');
         row.className = 'supply-links';
         (item.links || []).forEach(function (lk, i) {
-          row.appendChild(amazonBtn(lk.href, i === 0 ? 'primary' : 'secondary', lk.label, ''));
+          row.appendChild(amazonBtn(supplyLink(item.id, i, lk.href), i === 0 ? 'primary' : 'secondary', lk.label, ''));
         });
         card.appendChild(row);
 
@@ -498,8 +544,8 @@
 
         // Buy buttons (or coming-soon)
         if (b.store) {
-          buyRow.appendChild(amazonBtn(b.store.paperback, 'primary', 'Paperback · ' + PRICES.paperback, 'Buy on Amazon'));
-          buyRow.appendChild(amazonBtn(b.store.hardcover, 'secondary', 'Hardcover · ' + PRICES.hardcover, 'Buy on Amazon'));
+          buyRow.appendChild(amazonBtn(bookLink(key, 'paperback', b.store.paperback), 'primary', 'Paperback · ' + PRICES.paperback, 'Buy on Amazon'));
+          buyRow.appendChild(amazonBtn(bookLink(key, 'hardcover', b.store.hardcover), 'secondary', 'Hardcover · ' + PRICES.hardcover, 'Buy on Amazon'));
           disclosure.style.display = 'block';
         } else {
           buyRow.appendChild(disabledBtn('Paperback · ' + PRICES.paperback));
@@ -515,7 +561,7 @@
           if (k === key) return;
           var bk = BOOKS[k];
           var a = document.createElement('a');
-          a.href = '?book=' + k;
+          a.href = withSrc('?book=' + k);
           var im = document.createElement('img');
           im.src = bk.cover || bk.logo;
           im.alt = 'PRISM ' + bk.name + ' coloring book';
@@ -537,7 +583,7 @@
         Object.keys(BOOKS).forEach(function (k) {
           var bk = BOOKS[k];
           var a = document.createElement('a');
-          a.href = '?book=' + k;           // → book page on our site, not Amazon
+          a.href = withSrc('?book=' + k);  // → book page on our site, not Amazon
           var im = document.createElement('img');
           im.src = bk.cover || bk.logo;
           im.alt = 'PRISM ' + bk.name + ' coloring book';
@@ -547,8 +593,8 @@
         });
         gal.style.display = 'grid';
 
-        // One storefront button → the paperback series page on Amazon.
-        buyRow.appendChild(amazonBtn(SERIES.paperback, 'primary', 'See the full collection on Amazon', 'Paperback editions'));
+        // One storefront button → the hardcover series page on Amazon.
+        buyRow.appendChild(amazonBtn(seriesLink('hardcover', SERIES.hardcover), 'primary', 'See the full collection on Amazon', 'Hardcover editions'));
         disclosure.style.display = 'block';
       }
 
