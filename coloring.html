@@ -459,8 +459,9 @@
           wildstyle:   { paperback: 'https://link.amazon/B0eQSX4P6', hardcover: 'https://link.amazon/B0cAlOKrt' },
           visionary:   { paperback: 'https://link.amazon/B05noqNKg', hardcover: 'https://link.amazon/B0chVRThj' },
           superheroes: { paperback: 'https://link.amazon/B020Z02Rt', hardcover: 'https://link.amazon/B0ae9jHwh' }
-        }
-        // no PDO-specific supplies links given → the Ohuhu buttons fall back to the default links
+        },
+        // hrefs in the SAME order as each SUPPLIES item's links, keyed by its id
+        supplies: { ohuhu: ['https://link.amazon/B026Z8plZ', 'https://link.amazon/B0j0Auxdj'] }
       }
     };
 
