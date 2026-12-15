@@ -184,6 +184,19 @@
     }
     .btn .small { display:block; font-size: 15px; letter-spacing: 1px; color: rgba(255,255,255,0.72); text-transform: uppercase; margin-top: 2px; }
 
+    /* "Get 3 FREE Coloring Pages" — a free-offer button, tinted to the
+       page accent so it reads apart from the Amazon buy buttons. */
+    .free-pages { margin-top: 18px; }
+    .btn.freebie {
+      color: #fff;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1.5px solid var(--accent);
+    }
+    .btn.freebie:hover {
+      opacity: 1;
+      background: color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
     /* coming-soon / disabled buy button */
     .btn.disabled {
       background: rgba(255,255,255,0.05);
@@ -330,6 +343,13 @@
     <div class="cta-row" id="buyRow"></div>
     <p class="disclosure" id="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
 
+    <div class="cta-row free-pages">
+      <a class="btn freebie" href="https://yourprism.kit.com/36fdacc210">
+        Get 3 FREE Coloring Pages
+        <span class="small">Free printable PDF</span>
+      </a>
+    </div>
+
     <section class="collection" id="collection">
       <h3>More from the collection</h3>
       <div class="row" id="collectionRow"></div>
@@ -364,6 +384,9 @@
       <div class="closing">Every step is both the practice and the progress.</div>
     </footer>
   </div>
+
+  <!-- Kit modal — free coloring pages opt-in (pops up automatically; 25s delay set in Kit) -->
+  <script async data-uid="ff0fb3b6be" src="https://yourprism.kit.com/ff0fb3b6be/index.js"></script>
 
   <script>
     // ─────────────────────────────────────────────────────────────
