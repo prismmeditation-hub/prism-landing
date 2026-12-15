@@ -186,7 +186,7 @@
 
     /* "Get 3 FREE Coloring Pages" — a free-offer button, tinted to the
        page accent so it reads apart from the Amazon buy buttons. */
-    .free-pages { margin-bottom: 30px; }
+    .free-pages { display: none; margin-bottom: 30px; }  /* shown only on the gallery view, via JS */
     .btn.freebie {
       color: #fff;
       background: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -324,7 +324,7 @@
       <span class="tag">A Technology of Transformation</span>
     </a>
 
-    <div class="cta-row free-pages">
+    <div class="cta-row free-pages" id="freePages">
       <a class="btn freebie" href="https://yourprism.kit.com/36fdacc210">
         Get 3 FREE Coloring Pages
         <span class="small">Free printable PDF</span>
@@ -601,6 +601,7 @@
         // ── Gallery view (no / unknown book) → all four covers. ──
         document.documentElement.style.setProperty('--accent', '#9d5cff');
         eyebrow.textContent = 'The PRISM Coloring Book Series';
+        document.getElementById('freePages').style.display = 'flex';  // free-pages button: gallery view only
         document.getElementById('headline').textContent = 'Four worlds. One practice.';
         var gal = document.getElementById('gallery');
         Object.keys(BOOKS).forEach(function (k) {
